@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="DocLens — Intelligent document recognition, hybrid OCR with LLM fallback, and reproducible OCR benchmarking for challenging construction documents."
+    />
+    <title>DocLens — Intelligent Document Recognition &amp; OCR Benchmarking</title>
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('doclens-store');
+          var parsed = raw ? JSON.parse(raw) : null;
+          var theme = (parsed && parsed.state && parsed.state.theme) || 'light';
+          var isDark =
+            theme === 'dark' ||
+            (theme === 'system' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
